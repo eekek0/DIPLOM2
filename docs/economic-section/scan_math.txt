@@ -1,0 +1,26 @@
+﻿python : Traceback (most recent call last):
+C:\Users\eekek\AppData\Local\Temp\ps-script-be254622-3fc7-413e-8623-15932788497c.ps1:75 знак:70
++ ... n "c:\Users\eekek\Desktop\DIPLOM2\docs\economic-section"; python -c "
++                                                               ~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 18, in <module>
+  File "<string>", line 16, in scan
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\encodings\
+cp1251.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2219' in position 53: character maps to <undefined>
+=== TEMPLATE paragraphs with oMath: c:\Users\eekek\Downloads\├ыртр 5 ▌ъюэюьшўхёъюх юсюёэютрэшх фшяыюьэющ ЁрсюЄ√ (Їрщы фы  ЁрёўхЄр).docx
+  P9: plain='╬с∙шщ юс·хь ╧╬ () юяЁхфхы хЄё  шёїюф  шч ъюышўхёЄтр ш юс·хьр ЇєэъЎшщ, ' math=['V', 'ю']
+  P11: plain=',                                                (5.1)' math=['V', 'ю', '=', 'i', '=1', 'n', 'V', 'i']
+  P13: plain='уфх\t Ц юс·хь юЄфхы№эющ ЇєэъЎшш ╧╬;  Ц юс∙хх ўшёыю ЇєэъЎшщ.' math=['V', 'i', 'n']
+  P14: plain='╙Єюўэ╕ээ√щ юс·╕ь ╧╬ () юяЁхфхы хь яю ЇюЁьєых (5.2):' math=['V', 'є']
+  P16: plain=',\t(5.2)' math=['V', 'є', '=', 'i=1', 'n', 'V', 'єi']
+  P18: plain='уфх \tЦ єЄюўэ╕ээ√щ юс·╕ь юЄфхы№эющ ЇєэъЎшш ╧╬ т ёЄЁюърї шёїюфэюую ъюфр.' math=['V', 'yi']
+  P27: plain='ўхы.-фэхщ' math=['T', 'эюЁь', '=', '000']
+  P31: plain='1 + 0,06 = 1,06.' math=['K', 'ё', '=']
+  P35: plain='.' math=['K', 'э', '=', '0,63']
+  P38: plain='─рыхх эр юёэютх шёЄюўэшър [1, c. 61], юяЁхфхы хь ъю¤ЇЇшЎшхэЄ , єўшЄ√тр' math=['K', 'Є']
+  P40: plain='.' math=['K', 'Є', '=', '0,65']

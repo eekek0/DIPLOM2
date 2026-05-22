@@ -1,0 +1,69 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.DotSettings.user
+
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test / coverage
+coverage/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Docker volumes (local)
+postgres_data/
+minio_data/
+
+# Cursor / local tooling
+.cursor/
+
+# Uploads (runtime)
+api/src/VolunteerPortal.Api/wwwroot/uploads/

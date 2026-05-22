@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: volunteer-postgres
+    environment:
+      POSTGRES_DB: volunteer_portal
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d volunteer_portal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: minio/minio:latest
+    container_name: volunteer-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: .
+      dockerfile: api/src/VolunteerPortal.Api/Dockerfile
+    container_name: volunteer-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=volunteer_portal;Username=postgres;Password=postgres;SSL Mode=Disable;Trust Server Certificate=true
+      Jwt__Issuer: VolunteerPortal
+      Jwt__Audience: VolunteerPortalClients
+      Jwt__Key: super-secret-key-for-diploma-project-change-in-production-123
+      Minio__Endpoint: minio:9000
+      Minio__AccessKey: minioadmin
+      Minio__SecretKey: minioadmin
+      Minio__BucketName: volunteer-portal
+      Minio__UseSsl: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    ports:
+      - "18080:8080"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:18080
+    container_name: volunteer-web
+    depends_on:
+      - api
+    ports:
+      - "15173:80"
+
+volumes:
+  postgres_data:
+  minio_data:

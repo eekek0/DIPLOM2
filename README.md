@@ -1,0 +1,53 @@
+# Volunteer Portal
+
+??????????????????? ????????? ?????? ????????????? ??????? (API + Web UI) ?? ????? .NET + React.
+
+## ????
+- Backend: ASP.NET Core Web API (.NET 10), EF Core, PostgreSQL, Identity + JWT
+- Frontend: React 18, TypeScript, Vite, Mantine v7, TanStack Query, RHF + Zod
+- Infra: Docker Compose, MinIO
+
+## ??????? ??????
+```bash
+docker compose up --build
+```
+
+???????:
+- API Swagger: http://localhost:18080/swagger
+- API Health: http://localhost:18080/health
+- Web UI: http://localhost:15173
+- MinIO API: http://localhost:19000
+- MinIO Console: http://localhost:19001
+
+## Seed-????????
+- `admin@portal.local` / `Pass123$`
+- `leader1@portal.local` / `Pass123$`
+- `leader2@portal.local` / `Pass123$`
+- `supervisor@portal.local` / `Pass123$`
+- `student1@portal.local` / `Pass123$`
+
+## ????????? ??????????
+Backend:
+```bash
+dotnet build api/src/VolunteerPortal.Api/VolunteerPortal.Api.csproj
+dotnet run --project api/src/VolunteerPortal.Api/VolunteerPortal.Api.csproj
+```
+
+Frontend:
+```bash
+cd web
+npm install
+npm run dev
+```
+
+## ?????
+Backend:
+```bash
+dotnet test api/VolunteerPortal.sln
+```
+
+Frontend:
+```bash
+cd web
+npm run test
+```
