@@ -62,6 +62,10 @@ TestResults/
 postgres_data/
 minio_data/
 
+# Python
+__pycache__/
+*.py[cod]
+
 # Cursor / local tooling
 .cursor/
 
